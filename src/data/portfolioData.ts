@@ -19,6 +19,7 @@ export interface ExperienceItem {
   company: string;
   context: string;
   period: string;
+  highlight: { value: string; label: string };
   bullets: string[];
   technologies: string[];
 }
@@ -26,6 +27,8 @@ export interface ExperienceItem {
 export interface SkillCategory {
   title: string;
   skills: string[];
+  /** Set on the lead category, which is shown as labelled sub-groups. */
+  groups?: { label: string; skills: string[] }[];
 }
 
 export interface Achievement {
@@ -35,6 +38,7 @@ export interface Achievement {
   date?: string;
   description: string;
   link?: string;
+  demoLink?: string;
 }
 
 export interface EducationInfo {
@@ -47,12 +51,11 @@ export interface EducationInfo {
 
 export const PERSONAL_INFO = {
   name: 'Noman Ahmad',
-  title: 'Backend & AI Software Engineer',
-  resumeHeadline: 'Backend Engineer | Python, FastAPI & AI Systems',
-  currentRole: 'Software Developer Intern @ Dream Filler',
+  title: 'AI Engineer',
+  resumeHeadline: 'AI Engineer | LLM Systems, Agentic Workflows & Python Backends',
   educationStatus: 'Computer Science · Expected 2027',
   tagline:
-    'B.Tech Computer Science student graduating in 2027, building FastAPI/PostgreSQL backends, multi-role RBAC, real-time systems, and structured LLM workflows with deterministic decision logic.',
+    'I build LLM and multi-agent systems on strong backend foundations: LangGraph workflows, MCP integrations, and FastAPI/PostgreSQL services that keep critical decisions in deterministic code.',
   location: 'Satna, Madhya Pradesh, India',
   email: 'nomanahmad9356@gmail.com',
   githubUrl: 'https://github.com/Noman-Ahmad25',
@@ -60,16 +63,31 @@ export const PERSONAL_INFO = {
   linkedinUrl: 'https://linkedin.com/in/noman-ahmad25',
   linkedinHandle: 'noman-ahmad25',
   resumeFile: `${import.meta.env.BASE_URL}Noman Ahmad-Resume.pdf`,
-  coreStack: ['Python', 'FastAPI', 'PostgreSQL', 'Node.js', 'Gemini'],
+  coreStack: ['Python', 'LangGraph', 'MCP', 'FastAPI', 'PostgreSQL'],
 };
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: 'solviumx',
+    role: 'Backend & AI Software Engineer Intern',
+    company: 'SolviumX',
+    context: 'AI-assisted tooling and business messaging SaaS',
+    period: 'Nov 2026 - Dec 2026',
+    highlight: { value: '7', label: 'merged pull requests' },
+    bullets: [
+      'Contributed to AI-assisted product development tooling in TypeScript, Node.js, and Python, with automated tests and human review of AI-generated output.',
+      'Delivered 7 merged pull requests to a business messaging SaaS platform, spanning shared inbox, contacts, campaign, dashboard, and analytics features.',
+      'Built responsive interfaces with supporting API and service changes, and added unit and regression tests for new features.',
+    ],
+    technologies: ['TypeScript', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Python'],
+  },
+  {
     id: 'dream-filler',
     role: 'Software Developer Intern',
     company: 'Dream Filler',
-    context: 'YOLO, Flutter, Express, MongoDB, SSE',
-    period: 'Sep 2026 - Present',
+    context: 'Computer vision, mobile, and real-time web features',
+    period: 'Sep 2026 - Oct 2026',
+    highlight: { value: '75.5%', label: 'YOLO mAP' },
     bullets: [
       'Fine-tuned YOLO across 4 iterations on a self-collected, self-labeled 62-image dataset using Roboflow; achieved 75.5% mAP and 11.8ms inference latency.',
       'Introduced a dedicated Patient model, migrated existing MongoDB data, and adapted appointment workflows to use patient-linked records.',
@@ -85,6 +103,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'Quantumbay Cloud',
     context: 'Remote · Medorax pharmacy ERP',
     period: 'Jul 2026 - Sep 2026',
+    highlight: { value: '40+', label: 'API endpoints' },
     bullets: [
       'Built 3 modules and 40+ FastAPI/PostgreSQL endpoints for Medorax, a pharmacy ERP, integrating with 10+ modules and the frontend.',
       'Implemented RBAC for owner, manager, accountant, pharmacist, and inventory manager roles with per-module and branch-level permissions.',
@@ -95,6 +114,26 @@ export const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'jobfalcon',
+    title: 'JobFalcon - Agentic Job Discovery & Ranking',
+    eyebrow: 'Multi-agent LangGraph workflow',
+    technologies: ['Python', 'FastAPI', 'LangGraph', 'MCP', 'Next.js', 'SSE'],
+    description:
+      'An independently built system that plans job searches, checks how well the results cover a candidate profile, and adapts its queries before ranking what it finds.',
+    problem:
+      'Job listings are scattered and duplicated across sources, and letting a language model decide who qualifies makes results hard to trust or reproduce.',
+    implementation:
+      'A LangGraph supervisor-worker graph runs the search loop within iteration, tool-call, and time budgets. Eligibility and ranking stay in plain Python.',
+    bullets: [
+      'LangGraph supervisor-worker workflow plans job searches, assesses coverage, and adapts queries within fixed budgets.',
+      'Eligibility rules and six-dimension fit ranking are deterministic code, with no LLM calls in scoring.',
+      'Integrates web, ATS, and MCP job sources, with MinHash LSH deduplication and SSE progress updates.',
+      'Backed by 240+ automated backend tests.',
+    ],
+    githubUrl: 'https://github.com/Noman-Ahmad25/jobfalcon',
+    category: 'AI Systems',
+  },
   {
     id: 'requirement-analyzer',
     title: 'AI Requirement Analyzer & Project Decision Engine',
@@ -178,35 +217,33 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+const AI_SKILL_GROUPS = [
+  { label: 'LLM systems', skills: ['LangGraph', 'LLM orchestration', 'MCP', 'Gemini', 'Structured outputs'] },
+  { label: 'Retrieval', skills: ['RAG', 'Embeddings', 'FAISS'] },
+  { label: 'Computer vision', skills: ['YOLO', 'Roboflow'] },
+];
+
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: 'Languages',
-    skills: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
+    title: 'AI / ML',
+    skills: AI_SKILL_GROUPS.flatMap((group) => group.skills),
+    groups: AI_SKILL_GROUPS,
   },
   {
     title: 'Backend',
     skills: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs', 'WebSockets', 'SSE', 'JWT', 'RBAC', 'Pydantic'],
   },
   {
-    title: 'Frontend & Mobile',
-    skills: ['React', 'Next.js', 'Tailwind CSS', 'Flutter'],
+    title: 'Languages',
+    skills: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
   },
   {
     title: 'Databases',
-    skills: ['PostgreSQL', 'MongoDB', 'SQLAlchemy', 'Alembic', 'pgvector'],
+    skills: ['PostgreSQL', 'pgvector', 'MongoDB', 'SQLAlchemy', 'Alembic'],
   },
   {
-    title: 'AI / ML',
-    skills: [
-      'Google Gemini',
-      'LLM orchestration',
-      'Structured outputs',
-      'RAG',
-      'Embeddings',
-      'FAISS',
-      'YOLO',
-      'Roboflow',
-    ],
+    title: 'Frontend & Mobile',
+    skills: ['React', 'Next.js', 'Tailwind CSS', 'Flutter'],
   },
   {
     title: 'Testing & DevOps',
@@ -222,6 +259,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     description:
       'Built a FAISS and Sentence-Transformers candidate-ranking pipeline for 100,000+ resumes and deployed it on Hugging Face Spaces.',
     link: 'https://github.com/Noman-Ahmad25/india-runs-candidate-ranking',
+    demoLink: 'https://huggingface.co/spaces/Noman-Ahmad25/india-runs-candidate-ranking',
   },
   {
     id: 'nptel-dsa',

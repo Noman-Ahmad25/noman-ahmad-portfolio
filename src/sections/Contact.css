@@ -1,7 +1,7 @@
 /* Editorial Contact Section */
 .contact-editorial {
-  padding-top: 7rem;
-  padding-bottom: 7rem;
+  padding-top: 5.75rem;
+  padding-bottom: 5.75rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -75,6 +75,16 @@
 
 .text-emerald {
   color: var(--accent-emerald);
+}
+
+.contact-resume-link > span:not(.visually-hidden) {
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.contact-resume-link svg:last-child {
+  color: var(--text-muted);
 }
 
 /* Links Grid */
@@ -162,8 +172,8 @@
 
 @media (max-width: 640px) {
   .contact-editorial {
-    padding-top: 4.5rem;
-    padding-bottom: 4.5rem;
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
   }
 
   .contact-email-bar {
@@ -178,7 +188,20 @@
   }
 
   .editorial-contact-link {
-    padding: 1.1rem 1.25rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .contact-editorial-lead {
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-email-bar {
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-links-grid {
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
   }
 
   .contact-editorial-heading {

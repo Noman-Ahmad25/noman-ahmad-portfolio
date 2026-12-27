@@ -1,121 +1,99 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
-import { ArrowDown, ArrowUpRight, Database, FileText, Mail, ShieldCheck } from 'lucide-react';
+import { ResumeLink } from '../components/ResumeLink';
+import { ArrowDown, Mail } from 'lucide-react';
 import './Hero.css';
 
+// Which part of each system is left to the model, and which part is plain code
+const RESPONSIBILITY_SPLIT = [
+  { project: 'JobFalcon', model: 'Profile extraction', code: 'Eligibility and ranking' },
+  { project: 'Requirement Analyzer', model: 'Requirement extraction', code: 'TAKE / REVIEW / DECLINE' },
+  { project: 'AI Ticket Triage', model: 'Intent and sentiment', code: 'VIP and legal-risk checks' },
+];
+
+const PROOF_POINTS = [
+  { value: '240+', label: 'automated backend tests in JobFalcon' },
+  { value: '40+', label: 'FastAPI endpoints built for a pharmacy ERP' },
+  { value: '75.5%', label: 'mAP from YOLO fine-tuned on 62 self-labeled images' },
+];
+
 export const Hero: React.FC = () => {
+  const specialty = PERSONAL_INFO.resumeHeadline.split(' | ')[1];
+
   return (
     <section className="hero-editorial" id="hero" aria-label="Introduction">
-      <div className="container hero-shell">
+      <div className="container">
         <div className="hero-layout">
           <div className="hero-copy">
-            <div className="hero-meta-row font-mono">
-              <span className="hero-status-pill">
-                <span className="pulse-indicator" />
-                <span>{PERSONAL_INFO.currentRole}</span>
-              </span>
-              <span className="hero-context-item">{PERSONAL_INFO.educationStatus}</span>
-            </div>
+            <p className="hero-eyebrow font-mono">
+              {PERSONAL_INFO.educationStatus} · {PERSONAL_INFO.location}
+            </p>
 
-            <h1 className="hero-display-name">{PERSONAL_INFO.name}</h1>
-            <p className="hero-display-title">{PERSONAL_INFO.resumeHeadline}</p>
+            <h1 className="hero-display-name">
+              <span>{PERSONAL_INFO.name}</span>{' '}
+              <span className="hero-display-role">{PERSONAL_INFO.title}</span>
+            </h1>
+            <p className="hero-display-title">{specialty}</p>
             <p className="hero-statement">{PERSONAL_INFO.tagline}</p>
 
-            <div className="hero-btns" aria-label="Primary links">
+            <div className="hero-btns">
               <a href="#projects" className="btn btn-primary">
                 <span>View Work</span>
-                <ArrowDown size={15} />
+                <ArrowDown size={15} aria-hidden="true" />
               </a>
-
-              <a
-                href={PERSONAL_INFO.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline"
-              >
-                <GithubIcon size={15} />
-                <span>GitHub</span>
-                <ArrowUpRight size={13} />
-              </a>
-
-              <a
-                href={PERSONAL_INFO.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline"
-              >
-                <LinkedinIcon size={15} />
-                <span>LinkedIn</span>
-                <ArrowUpRight size={13} />
-              </a>
-
-              <a href={`mailto:${PERSONAL_INFO.email}`} className="btn btn-outline">
-                <Mail size={15} />
-                <span>Contact</span>
-              </a>
+              <ResumeLink className="btn btn-outline btn-resume" />
             </div>
 
-            <div className="hero-tech-row font-mono" aria-label="Core focus technologies">
-              {PERSONAL_INFO.coreStack.map((item) => (
-                <span key={item} className="tech-item">
-                  {item}
-                </span>
-              ))}
+            <div className="hero-links">
+              <a href={PERSONAL_INFO.githubUrl} target="_blank" rel="noopener noreferrer">
+                <GithubIcon size={16} />
+                <span>GitHub</span>
+              </a>
+              <a href={PERSONAL_INFO.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                <LinkedinIcon size={16} />
+                <span>LinkedIn</span>
+              </a>
+              <a href={`mailto:${PERSONAL_INFO.email}`}>
+                <Mail size={16} aria-hidden="true" />
+                <span>Email</span>
+              </a>
             </div>
           </div>
 
-          <aside className="hero-signal-panel" aria-label="Portfolio highlights">
-            <div className="signal-panel-top">
-              <span className="signal-label font-mono">Engineering Highlights</span>
-              <a
-                href={PERSONAL_INFO.resumeFile}
-                download="Noman Ahmad-Resume.pdf"
-                className="signal-resume-link"
-              >
-                <FileText size={15} />
-                <span>PDF</span>
-              </a>
-            </div>
-
-            <dl className="signal-list">
-              <div>
-                <dt><Database size={16} /> Backend Scope</dt>
-                <dd>40+ FastAPI/PostgreSQL endpoints across 3 Medorax modules.</dd>
-              </div>
-              <div>
-                <dt><ShieldCheck size={16} /> Access Control</dt>
-                <dd>RBAC for five operational roles with per-module and branch-level permissions.</dd>
-              </div>
-              <div>
-                <dt><span className="signal-dot" /> AI Reliability</dt>
-                <dd>Structured outputs, Pydantic validation, RAG, embeddings, and deterministic decisions.</dd>
-              </div>
-            </dl>
-
-            <div className="hero-proof-grid font-mono" aria-label="Selected measurable work">
-              <div>
-                <span className="proof-value">75.5%</span>
-                <span className="proof-label">YOLO mAP</span>
-              </div>
-              <div>
-                <span className="proof-value">11.8ms</span>
-                <span className="proof-label">Inference latency</span>
-              </div>
-              <div>
-                <span className="proof-value">62</span>
-                <span className="proof-label">Self-labeled images</span>
-              </div>
-            </div>
-
-            <div className="signal-pipeline" aria-hidden="true">
-              <span>spec</span>
-              <span>schema</span>
-              <span>rules</span>
-              <span>decision</span>
-            </div>
+          <aside className="hero-signal-panel" aria-labelledby="split-title">
+            <h2 id="split-title" className="signal-title">Models interpret. Code decides.</h2>
+            <table className="split-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model handles</th>
+                  <th scope="col">Code decides</th>
+                </tr>
+              </thead>
+              {RESPONSIBILITY_SPLIT.map(({ project, model, code }) => (
+                <tbody key={project}>
+                  <tr>
+                    <th scope="rowgroup" colSpan={2}>{project}</th>
+                  </tr>
+                  <tr>
+                    <td>{model}</td>
+                    <td>{code}</td>
+                  </tr>
+                </tbody>
+              ))}
+            </table>
+            <p className="signal-stack font-mono">{PERSONAL_INFO.coreStack.join(' · ')}</p>
           </aside>
         </div>
+
+        <ul className="hero-proof" aria-label="Selected measurable work">
+          {PROOF_POINTS.map(({ value, label }) => (
+            <li key={value}>
+              <span className="proof-value">{value}</span>
+              <span className="proof-label">{label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

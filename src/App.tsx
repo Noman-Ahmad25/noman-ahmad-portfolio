@@ -16,8 +16,8 @@ export const App: React.FC = () => {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Experience />
         <Skills />
         <Achievements />

@@ -6,33 +6,31 @@ import './Projects.css';
 
 const projectById = (id: Project['id']) => PROJECTS.find((project) => project.id === id)!;
 
-const ProjectActions: React.FC<{ project: Project; expanded?: boolean }> = ({ project, expanded = false }) => (
+const ProjectActions: React.FC<{ project: Project }> = ({ project }) => (
   <div className="project-actions">
-    {project.githubUrl && (
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={expanded ? 'btn btn-sm btn-outline' : 'project-icon-link'}
-        aria-label={`View source code for ${project.title}`}
-        title="Source code"
-      >
-        <GithubIcon size={15} />
-        {expanded && <span>Source Code</span>}
-        <ArrowUpRight size={13} />
-      </a>
-    )}
     {project.liveUrl && (
       <a
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={expanded ? 'btn btn-sm btn-outline' : 'project-icon-link'}
+        className="project-link"
         aria-label={`Open live deployment for ${project.title}`}
-        title="Live deployment"
       >
-        <ExternalLink size={15} />
-        {expanded && <span>Live</span>}
+        <ExternalLink size={15} aria-hidden="true" />
+        <span>Live</span>
+      </a>
+    )}
+    {project.githubUrl && (
+      <a
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="project-link"
+        aria-label={`View source code for ${project.title}`}
+      >
+        <GithubIcon size={15} />
+        <span>Code</span>
+        <ArrowUpRight size={13} aria-hidden="true" />
       </a>
     )}
   </div>
@@ -55,6 +53,156 @@ const ProjectBullets: React.FC<{ bullets: string[] }> = ({ bullets }) => (
     ))}
   </ul>
 );
+
+const Evidence: React.FC<{ project: Project }> = ({ project }) => (
+  <div className="project-evidence-grid">
+    <div>
+      <span className="evidence-label">Problem</span>
+      <p>{project.problem}</p>
+    </div>
+    <div>
+      <span className="evidence-label">Implementation</span>
+      <p>{project.implementation}</p>
+    </div>
+  </div>
+);
+
+const ProjectCard: React.FC<{ project: Project; className: string; children: React.ReactNode }> = ({
+  project,
+  className,
+  children,
+}) => (
+  <article className={`project-card ${className}`}>
+    <span className="project-eyebrow">{project.eyebrow}</span>
+    <h3>{project.title}</h3>
+    {children}
+    <div className="project-foot">
+      <TechList items={project.technologies} />
+      <ProjectActions project={project} />
+    </div>
+  </article>
+);
+
+const FALCON_STATS = [
+  ['6', 'fit dimensions: skills, career path, growth, market, preferences, qualifications'],
+  ['0', 'LLM calls in eligibility, coverage checks, or scoring'],
+  ['240+', 'automated backend tests'],
+];
+
+// Mirrors the node order of JobFalcon's compiled LangGraph StateGraph
+const FALCON_STAGES = [
+  {
+    id: 'plan',
+    label: 'Plan',
+    nodes: [['Supervisor', 'Loads the profile, checks source health, maps target roles']],
+  },
+  {
+    id: 'loop',
+    label: 'Search loop',
+    nodes: [
+      ['Discovery', 'Queries web, ATS, and MCP job sources'],
+      ['Evaluation', 'Removes near-duplicates, applies eligibility rules'],
+      ['Market', 'Summarizes the market for the target roles'],
+      ['Coverage', 'Checks eligible matches against the goal'],
+    ],
+  },
+  {
+    id: 'rank',
+    label: 'Rank',
+    nodes: [
+      ['Ranking', 'Scores each match on six dimensions'],
+      ['Finalizing', 'Saves the results and closes the run'],
+    ],
+  },
+];
+
+const JobFalconVisual: React.FC = () => (
+  <figure className="falcon-visual">
+    <div className="falcon-graph">
+      {FALCON_STAGES.map(({ id, label, nodes }) => (
+        <div key={id} className={`falcon-stage falcon-${id}`}>
+          <h4>{label}</h4>
+          <ol>
+            {nodes.map(([name, detail]) => (
+              <li key={name} className="falcon-node">
+                <strong>{name}</strong>
+                <p>{detail}</p>
+              </li>
+            ))}
+          </ol>
+          {id === 'loop' && (
+            <p className="falcon-return">
+              <span>Gaps left and budget remaining: adapt the query, search again</span>
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+    <figcaption>
+      Each run is capped at 6 passes locally or 3 when hosted, with limits on tool calls and time. Progress streams to the interface over SSE.
+    </figcaption>
+  </figure>
+);
+
+const Flagship: React.FC<{ project: Project }> = ({ project }) => {
+  const [name, subtitle] = project.title.split(' - ');
+
+  return (
+    <article className="project-card project-flagship">
+      <header className="flagship-head">
+        <div>
+          <span className="project-eyebrow">{project.eyebrow}</span>
+          <h3>
+            {name} <span>{subtitle}</span>
+          </h3>
+          <p className="project-description large">{project.description}</p>
+        </div>
+        <div className="flagship-actions">
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <ExternalLink size={16} aria-hidden="true" />
+              <span>Open Live App</span>
+            </a>
+          )}
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn ${project.liveUrl ? 'btn-outline' : 'btn-primary'}`}
+          >
+            <GithubIcon size={16} />
+            <span>View Code</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </header>
+
+      <JobFalconVisual />
+
+      <ul className="flagship-stats">
+        {FALCON_STATS.map(([value, label]) => (
+          <li key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flagship-details">
+        <div>
+          <span className="evidence-label">Problem</span>
+          <p>{project.problem}</p>
+        </div>
+        <div>
+          <span className="evidence-label">Implementation</span>
+          <ProjectBullets bullets={project.bullets.slice(0, 3)} />
+        </div>
+      </div>
+
+      <TechList items={project.technologies} />
+    </article>
+  );
+};
 
 const RequirementVisual: React.FC = () => (
   <div className="project-visual requirement-visual" aria-label="Requirement analyzer architecture">
@@ -131,6 +279,7 @@ const TriageVisual: React.FC = () => (
 );
 
 export const Projects: React.FC = () => {
+  const jobFalcon = projectById('jobfalcon');
   const reqAnalyzer = projectById('requirement-analyzer');
   const alumniConn = projectById('alumniconn');
   const repoMind = projectById('repomind');
@@ -148,74 +297,32 @@ export const Projects: React.FC = () => {
         </div>
 
         <div className="project-bento">
-          <article className="project-card project-featured">
-            <div className="project-card-top">
-              <div>
-                <span className="project-eyebrow font-mono">{reqAnalyzer.eyebrow}</span>
-                <h3>{reqAnalyzer.title}</h3>
-              </div>
-              <ProjectActions project={reqAnalyzer} expanded />
-            </div>
+          <Flagship project={jobFalcon} />
 
+          <ProjectCard project={reqAnalyzer} className="project-featured">
             <p className="project-description large">{reqAnalyzer.description}</p>
             <RequirementVisual />
-
-            <div className="project-evidence-grid">
-              <div>
-                <span className="evidence-label font-mono">Problem</span>
-                <p>{reqAnalyzer.problem}</p>
-              </div>
-              <div>
-                <span className="evidence-label font-mono">Implementation</span>
-                <p>{reqAnalyzer.implementation}</p>
-              </div>
-            </div>
-
+            <Evidence project={reqAnalyzer} />
             <ProjectBullets bullets={reqAnalyzer.bullets} />
-            <TechList items={reqAnalyzer.technologies} />
-          </article>
+          </ProjectCard>
 
-          <article className="project-card project-alumni">
-            <div className="project-card-top">
-              <div>
-                <span className="project-eyebrow font-mono">{alumniConn.eyebrow}</span>
-                <h3>{alumniConn.title}</h3>
-              </div>
-              <ProjectActions project={alumniConn} />
-            </div>
+          <ProjectCard project={alumniConn} className="project-alumni">
             <p className="project-description">{alumniConn.description}</p>
             <AlumniVisual />
             <ProjectBullets bullets={alumniConn.bullets.slice(0, 3)} />
-            <TechList items={alumniConn.technologies} />
-          </article>
+          </ProjectCard>
 
-          <article className="project-card project-secondary">
-            <div className="project-card-top">
-              <div>
-                <span className="project-eyebrow font-mono">{repoMind.eyebrow}</span>
-                <h3>{repoMind.title}</h3>
-              </div>
-              <ProjectActions project={repoMind} />
-            </div>
+          <ProjectCard project={repoMind} className="project-secondary">
             <p className="project-description">{repoMind.description}</p>
             <RepoMindVisual />
             <p className="project-implementation">{repoMind.implementation}</p>
-            <TechList items={repoMind.technologies} />
-          </article>
+          </ProjectCard>
 
-          <article className="project-card project-secondary">
-            <div className="project-card-top">
-              <div>
-                <span className="project-eyebrow font-mono">{ticketTriage.eyebrow}</span>
-                <h3>{ticketTriage.title}</h3>
-              </div>
-              <ProjectActions project={ticketTriage} />
-            </div>
+          <ProjectCard project={ticketTriage} className="project-secondary">
             <p className="project-description">{ticketTriage.description}</p>
             <TriageVisual />
             <p className="project-implementation">{ticketTriage.implementation}</p>
-            <TechList items={ticketTriage.technologies} />
-          </article>
+          </ProjectCard>
         </div>
       </div>
     </section>

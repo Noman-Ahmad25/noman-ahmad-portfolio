@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
-import { Mail, Copy, Check, ArrowUpRight, FileText } from 'lucide-react';
+import { ResumeLink } from '../components/ResumeLink';
+import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
 import './Contact.css';
 
 export const Contact: React.FC = () => {
@@ -19,9 +20,9 @@ export const Contact: React.FC = () => {
         <span className="section-meta-tag">Contact</span>
 
         <div className="contact-editorial-content">
-          <h2 className="contact-editorial-heading">Backend, AI systems, or a useful product from zero.</h2>
+          <h2 className="contact-editorial-heading">AI systems, backends, or a useful product from zero.</h2>
           <p className="contact-editorial-lead">
-            Reach me directly for backend engineering, AI workflow, or full-stack project opportunities.
+            Reach me directly about AI engineering, backend, or full-stack opportunities.
           </p>
 
           {/* Direct Email Bar */}
@@ -72,18 +73,7 @@ export const Contact: React.FC = () => {
               <ArrowUpRight size={14} className="link-arrow" />
             </a>
 
-            <a
-              href={PERSONAL_INFO.resumeFile}
-              download="Noman Ahmad-Resume.pdf"
-              className="editorial-contact-link"
-            >
-              <div className="link-left">
-                <FileText size={18} />
-                <span className="link-title">Download Resume</span>
-              </div>
-              <span className="link-detail font-mono text-xs">PDF</span>
-              <ArrowUpRight size={14} className="link-arrow" />
-            </a>
+            <ResumeLink className="editorial-contact-link contact-resume-link" iconSize={18} />
           </div>
 
           {/* Location */}

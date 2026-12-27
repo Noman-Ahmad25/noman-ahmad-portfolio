@@ -1,22 +1,23 @@
-# Noman Ahmad — Backend & AI Software Engineer Portfolio
+# Noman Ahmad — AI Engineer Portfolio
 
-A developer portfolio built for **Noman Ahmad** ([GitHub](https://github.com/Noman-Ahmad25) • [LinkedIn](https://linkedin.com/in/noman-ahmad25)).
-
-Designed around a **deterministic-first engineering philosophy**: enforcing strict schema validation (Pydantic v2), regex/AST gates, database integrity, and multi-tenant security before invoking probabilistic LLMs.
+A developer portfolio built for **Noman Ahmad** ([GitHub](https://github.com/Noman-Ahmad25) • [LinkedIn](https://linkedin.com/in/noman-ahmad25)): LLM systems, agentic workflows, and Python backends.
 
 ---
 
-## 🚀 Key Highlights & Architectural Identity
+## 🚀 Highlights
 
-- **Deterministic-First AI Architecture**: Demonstrates why raw LLM outputs cannot be trusted blindly. Highlights real pipelines: `Input -> Regex Normalization -> Schema Validation -> LLM Reasoning -> Structured Output (TAKE/REVIEW/DECLINE)`.
-- **Verified Resume Grounding**: 100% derived from `Noman Ahmad-Resume.pdf` with zero hallucinated companies, metrics, or testimonials.
-- **Production Experience**: Highlights internships at **Dream Filler** (YOLO fine-tuning, mobile app full-stack) and **Quantumbay Cloud** (modular pharmacy ERP, Alembic migrations, RBAC).
-- **Featured Systems**:
-  1. **AI Requirement Analyzer & Project Decision Engine**: Pydantic v2 validation, TAKE/REVIEW/DECLINE decision engine, multi-tenant workspaces.
-  2. **Deterministic-First AI Ticket Triage System**: High-throughput support triage with regex gates and human-in-the-loop draft review.
-  3. **AlumniConn — Multi-Tenant Platform**: React 19, TypeScript, FastAPI, PostgreSQL, WebSockets, 4-tier RBAC, live deployment.
-  4. **RepoMind — Repository Intelligence CLI**: Concrete syntax trees (Tree-sitter), pgvector embeddings, Gemini reasoning.
-- **Downloadable Resume**: Direct download link to `Noman Ahmad-Resume.pdf`.
+- **Resume-aligned content**: `src/data/portfolioData.ts` mirrors `resume/resume.tex`.
+- **Experience**: internships at **SolviumX**, **Dream Filler**, and **Quantumbay Cloud**.
+- **Featured projects**:
+  1. **JobFalcon**: LangGraph job discovery with deterministic eligibility and ranking.
+  2. **AI Requirement Analyzer & Decision Engine**: Pydantic v2 validation and TAKE/REVIEW/DECLINE decisions.
+  3. **AlumniConn**: multi-tenant platform with RBAC, WebSockets, and pgvector recommendations.
+  4. **RepoMind**: Tree-sitter analysis, pgvector embeddings, and Gemini reasoning.
+  5. **AI Ticket Triage**: deterministic checks before the LLM, with human-reviewed drafts.
+
+## 📄 Updating the Resume
+
+Edit `resume/resume.tex`, compile it with pdfLaTeX (for example on Overleaf), and save the PDF as `public/Noman Ahmad-Resume.pdf`.
 
 ---
 
@@ -34,27 +35,31 @@ Designed around a **deterministic-first engineering philosophy**: enforcing stri
 
 ```
 ├── public/
+│   ├── og-image.png            # Link-preview image (1200x630)
 │   ├── favicon.svg             # Custom geometric NA developer favicon
-│   └── Noman Ahmad-Resume.pdf  # Downloadable resume asset
+│   └── Noman Ahmad-Resume.pdf  # Resume PDF, opened in a new tab
+├── design/
+│   └── og-image.html           # Source of the link-preview image
+├── resume/
+│   └── resume.tex              # LaTeX source of the resume PDF
 ├── src/
 │   ├── assets/                 # Icons & static assets
 │   ├── components/
 │   │   ├── Navbar.tsx          # Responsive navigation & mobile drawer
-│   │   ├── SystemArchitectureGraphic.tsx # Interactive deterministic & backend pipeline visualizer
-│   │   ├── ProjectCard.tsx     # Project showcase with pipeline flow & verified links
+│   │   ├── ResumeLink.tsx      # Shared link that opens the resume in a new tab
 │   │   ├── SocialIcons.tsx     # Clean SVG brand icons
-│   │   └── Footer.tsx          # Terminal-style developer footer
+│   │   └── Footer.tsx          # Footer links
 │   ├── data/
 │   │   └── portfolioData.ts    # Single source of truth containing resume data
 │   ├── sections/
-│   │   ├── Hero.tsx            # High-impact introduction & architecture graphic
-│   │   ├── About.tsx           # CS background & 3 core architectural pillars
-│   │   ├── Experience.tsx      # Timeline of production internship experience
-│   │   ├── Projects.tsx        # Filterable systems grid & architecture banner
-│   │   ├── Skills.tsx          # 5 categorized technical skill cards
+│   │   ├── Hero.tsx            # Introduction & engineering highlights
+│   │   ├── About.tsx           # Engineering approach & trust boundary map
+│   │   ├── Experience.tsx      # Internship timeline
+│   │   ├── Projects.tsx        # Project cards with architecture visuals
+│   │   ├── Skills.tsx          # Skills grouped by category
 │   │   ├── Achievements.tsx    # India Runs AI challenge, NPTEL, and freeCodeCamp
 │   │   ├── Education.tsx       # B.Tech CS degree & foundational focus
-│   │   └── Contact.tsx         # Direct channels, copyable email, and mail composer
+│   │   └── Contact.tsx         # Direct channels and copyable email
 │   ├── App.tsx                 # Core page composition
 │   ├── index.css               # Comprehensive design tokens & responsive CSS
 │   └── main.tsx                # React application entry point

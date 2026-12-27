@@ -1,90 +1,111 @@
 .experience-editorial .section-lead {
-  margin-bottom: 3.6rem;
+  margin-bottom: 3rem;
 }
 
 .editorial-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  width: 100%;
-  max-width: 100%;
-  border-top: 1px solid var(--border-line);
+  list-style: none;
 }
 
 .timeline-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 3.5rem;
-  padding: 2.4rem 0;
-  border-bottom: 1px solid var(--border-line);
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 4.5rem;
+  padding-bottom: 3.25rem;
 }
 
 .timeline-row:last-child {
-  border-bottom: 1px solid var(--border-line);
+  padding-bottom: 0;
 }
 
-.timeline-date-col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  padding-top: 0.25rem;
+/* Rail and marker sit in the gap between the two columns */
+.timeline-row::before {
+  content: '';
+  position: absolute;
+  left: calc(210px + 2.25rem);
+  top: 0.6rem;
+  bottom: -0.6rem;
+  border-left: 1px solid var(--border-strong);
+}
+
+.timeline-row:last-child::before {
+  bottom: 0;
+}
+
+.timeline-row::after {
+  content: '';
+  position: absolute;
+  left: calc(210px + 2.25rem - 5px);
+  top: 0.6rem;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg-base);
 }
 
 .timeline-period {
-  font-size: 0.875rem;
+  display: block;
+  font-size: 0.9rem;
+  line-height: 2rem;
   color: var(--text-head);
   font-weight: 600;
 }
 
-.timeline-loc {
+.timeline-highlight {
+  margin-top: 1rem;
+}
+
+.timeline-highlight strong {
+  display: block;
+  color: var(--text-head);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.timeline-highlight span {
   color: var(--text-muted);
-  line-height: 1.55;
+  font-size: 0.84rem;
 }
 
 .timeline-content-col {
-  display: flex;
-  flex-direction: column;
   min-width: 0;
 }
 
-.timeline-head-block {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.35rem;
-  flex-wrap: wrap;
-}
-
 .timeline-company {
-  font-size: 1.42rem;
+  font-size: 1.45rem;
   font-weight: 700;
+  line-height: 2rem;
   color: var(--text-head);
-  letter-spacing: 0;
-  margin-bottom: 0.25rem;
-  word-break: break-word;
 }
 
 .timeline-role {
-  font-size: 0.875rem;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--accent);
+}
+
+.timeline-loc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.1rem;
 }
 
 .timeline-bullets {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem 1.4rem;
-  margin-bottom: 1.75rem;
+  gap: 0.7rem;
+  max-width: 78ch;
+  margin-bottom: 1.2rem;
 }
 
 .timeline-bullet-item {
   position: relative;
-  font-size: 0.9375rem;
+  font-size: 0.97rem;
   line-height: 1.65;
   color: var(--text-body);
-  padding-left: 1rem;
-  word-break: break-word;
+  padding-left: 1.1rem;
   overflow-wrap: break-word;
 }
 
@@ -92,39 +113,74 @@
   content: '';
   position: absolute;
   left: 0;
-  top: 0.72em;
+  top: 0.7em;
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--text-faint);
 }
 
-.bullet-point {
-  color: var(--accent);
-  flex-shrink: 0;
-  font-weight: 700;
-  user-select: none;
-}
-
-.timeline-tech-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-@media (max-width: 1080px) {
-  .timeline-bullets {
-    grid-template-columns: 1fr;
-  }
+.timeline-tech {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.7;
 }
 
 @media (max-width: 800px) {
-  .timeline-row {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding-bottom: 2.5rem;
+  .experience-editorial .section-lead {
+    margin-bottom: 1.75rem;
   }
+
+  .timeline-row:not(:last-child) {
+    padding-bottom: 2rem;
+  }
+
+  /* Date and key number share one line */
   .timeline-date-col {
-    padding-top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+
+  .timeline-loc {
+    margin-bottom: 0.8rem;
+  }
+
+  .timeline-bullets {
+    gap: 0.55rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .timeline-bullet-item {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .timeline-row,
+  .timeline-row:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-row::before {
+    left: 5px;
+  }
+
+  .timeline-row::after {
+    left: 0;
+  }
+
+  .timeline-highlight {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 0;
+  }
+
+  .timeline-highlight strong {
+    font-size: 1.1rem;
   }
 }

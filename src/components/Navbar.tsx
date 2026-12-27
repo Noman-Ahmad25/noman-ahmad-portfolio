@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { ResumeLink } from './ResumeLink';
+import { Menu, X } from 'lucide-react';
 import './Navbar.css';
 
 interface NavLink {
@@ -14,44 +15,100 @@ const NAV_LINKS: NavLink[] = [
   { label: 'Approach', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Proof', href: '#achievements' },
+  { label: 'Achievements', href: '#achievements' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState('');
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
+  // Header state and active section share one scroll reading per frame.
+  // The active section is the last one whose top has passed the reading line.
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
       setScrolled(window.scrollY > 20);
+
+      const readingLine = Math.max(140, window.innerHeight * 0.3);
+      const atPageEnd =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = NAV_LINKS.filter(({ href }) => {
+        const section = document.querySelector(href);
+        return section !== null && section.getBoundingClientRect().top <= readingLine;
+      });
+      const current = atPageEnd ? NAV_LINKS[NAV_LINKS.length - 1] : passed[passed.length - 1];
+      setActiveHref(current?.href ?? '');
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const requestUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', requestUpdate);
+      window.removeEventListener('resize', requestUpdate);
+    };
   }, []);
 
+  // Direct links such as /#skills: the browser looks for the section before React
+  // renders it, so scroll there on mount and once more when web fonts settle.
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (!section) return;
 
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [menuOpen]);
+    const align = () => section.scrollIntoView({ behavior: 'instant' });
+    align();
+    const alignedAt = window.scrollY;
+    document.fonts.ready.then(() => {
+      if (window.scrollY === alignedAt) align();
+    });
+  }, []);
 
+  // While the drawer is open: lock scrolling, keep focus inside, close on Escape or desktop width
   useEffect(() => {
+    if (!menuOpen) return;
+
+    const menuButton = menuButtonRef.current;
+    const desktop = window.matchMedia('(min-width: 1201px)');
+    const close = () => setMenuOpen(false);
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
+      if (event.key === 'Escape') close();
+      if (event.key !== 'Tab') return;
+
+      const items = drawerRef.current?.querySelectorAll<HTMLElement>('a, button');
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
+    document.body.style.overflow = 'hidden';
+    drawerRef.current?.querySelector<HTMLElement>('button')?.focus();
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    desktop.addEventListener('change', close);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+      desktop.removeEventListener('change', close);
+      menuButton?.focus({ preventScroll: true });
+    };
+  }, [menuOpen]);
 
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
@@ -65,7 +122,11 @@ export const Navbar: React.FC = () => {
           <ul className="nav-list">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="nav-item">
+                <a
+                  href={link.href}
+                  className="nav-item"
+                  aria-current={activeHref === link.href ? 'location' : undefined}
+                >
                   {link.label}
                 </a>
               </li>
@@ -96,16 +157,12 @@ export const Navbar: React.FC = () => {
             <span className="nav-link-text">LinkedIn</span>
           </a>
 
-          <a
-            href={PERSONAL_INFO.resumeFile}
-            download="Noman Ahmad-Resume.pdf"
-            className="btn btn-sm btn-outline nav-resume"
-          >
-            <span>Resume</span>
-            <ArrowUpRight size={13} />
-          </a>
+          <ResumeLink className="btn btn-sm btn-outline btn-resume nav-resume">
+            <span className="nav-resume-verb">View </span>Resume
+          </ResumeLink>
 
           <button
+            ref={menuButtonRef}
             type="button"
             className="mobile-btn"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -119,7 +176,14 @@ export const Navbar: React.FC = () => {
 
       {menuOpen && (
         <div className="mobile-overlay" onClick={() => setMenuOpen(false)}>
-          <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
+          <div
+            ref={drawerRef}
+            className="mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="mobile-drawer-top">
               <span className="mobile-drawer-brand">Noman Ahmad</span>
               <button
@@ -138,6 +202,7 @@ export const Navbar: React.FC = () => {
                   <a
                     href={link.href}
                     className="mobile-item"
+                    aria-current={activeHref === link.href ? 'location' : undefined}
                     onClick={() => setMenuOpen(false)}
                   >
                     {link.label}
@@ -147,13 +212,7 @@ export const Navbar: React.FC = () => {
             </ul>
 
             <div className="mobile-drawer-actions">
-              <a
-                href={PERSONAL_INFO.resumeFile}
-                download="Noman Ahmad-Resume.pdf"
-                className="btn btn-primary mobile-resume-link"
-              >
-                Download Resume PDF
-              </a>
+              <ResumeLink className="btn btn-primary mobile-resume-link" />
               <div className="mobile-social-row">
                 <a
                   href={PERSONAL_INFO.githubUrl}

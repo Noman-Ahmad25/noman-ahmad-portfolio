@@ -42,7 +42,7 @@ export const About: React.FC = () => {
                 My strongest work sits where backend reliability and AI behavior meet: schema-validated outputs, explicit database contracts, tenant boundaries, and real-time interfaces that keep state understandable.
               </p>
               <p>
-                The portfolio emphasizes this pattern through the requirement analyzer, AI ticket triage, AlumniConn, and internship work building FastAPI/PostgreSQL APIs, RBAC, migrations, SSE dashboards, and mobile capture flows.
+                JobFalcon, the requirement analyzer, and AI ticket triage all follow this pattern, backed by internship work on FastAPI/PostgreSQL APIs, RBAC, migrations, SSE dashboards, and mobile capture flows.
               </p>
             </div>
           </div>
@@ -66,7 +66,7 @@ export const About: React.FC = () => {
               <div className="boundary-zone zone-strong">
                 <span className="zone-index font-mono">01</span>
                 <strong>Inputs</strong>
-                <p>Specs, tickets, records, repository structure</p>
+                <p>Specs, tickets, job listings, repository structure</p>
               </div>
               <div className="boundary-zone zone-strong">
                 <span className="zone-index font-mono">02</span>
@@ -76,7 +76,7 @@ export const About: React.FC = () => {
               <div className="boundary-zone zone-model">
                 <span className="zone-index font-mono">03</span>
                 <strong>Model Tasks</strong>
-                <p>Extraction, routing, sentiment, requirement reasoning</p>
+                <p>Profile and requirement extraction, intent, sentiment</p>
               </div>
               <div className="boundary-zone zone-output">
                 <span className="zone-index font-mono">04</span>

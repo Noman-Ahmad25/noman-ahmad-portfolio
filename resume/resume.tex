@@ -1,0 +1,124 @@
+% Source of "public/Noman Ahmad-Resume.pdf".
+% Build with pdfLaTeX (Overleaf, or locally: pdflatex resume.tex), then copy
+% the PDF to "public/Noman Ahmad-Resume.pdf".
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[left=0.5in,right=0.5in,top=0.35in,bottom=0.3in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{pdftitle={Noman Ahmad - AI Engineer Resume},pdfauthor={Noman Ahmad}}
+
+% Map glyphs to Unicode so ATS parsers extract ligatures correctly
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\definecolor{link}{RGB}{30,64,175}
+
+\titleformat{\section}{\normalsize\scshape\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=0pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+
+\newcommand{\lk}[2]{\textcolor{link}{\href{#1}{#2}}}
+% \entry{Title}{Tech stack}{Links}  -> Title + stack on left, links on right
+\newcommand{\entry}[3]{\textbf{#1} \;{\small\textit{#2}}\hfill{\small #3}\par}
+\newcommand{\role}[3]{\textbf{#1}, #2\hfill\textit{#3}\par}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries NOMAN AHMAD}\\[1pt]
+AI Engineer | LLM Systems, Agentic Workflows \& Python Backends\\[1pt]
+\lk{mailto:nomanahmad9356@gmail.com}{nomanahmad9356@gmail.com} \;---\;
+\lk{https://github.com/Noman-Ahmad25}{GitHub} \;---\;
+\lk{https://linkedin.com/in/noman-ahmad25}{LinkedIn} \;---\;
+\lk{https://noman-ahmad25.github.io/noman-ahmad-portfolio/}{Portfolio}  |
+{\small Satna, Madhya Pradesh, India}
+\end{center}
+
+\section{Summary}
+AI Engineer and B.Tech Computer Science student (graduating 2027) who builds LLM and multi-agent systems on strong backend foundations. Experienced with LangGraph, MCP, structured outputs, and embeddings, and with FastAPI/PostgreSQL services, including 40+ endpoints and multi-role RBAC for a pharmacy ERP. Keeps critical decisions in deterministic code.
+
+\section{Technical Skills}
+\textbf{AI / ML:} LangGraph, LLM orchestration, MCP, Gemini, structured outputs, RAG, embeddings, FAISS, YOLO, Roboflow\\
+\textbf{Backend:} FastAPI, Node.js, Express.js, REST APIs, WebSockets, SSE, JWT, RBAC, Pydantic\\
+\textbf{Languages:} Python, Java, JavaScript, TypeScript, SQL\\
+\textbf{Databases:} PostgreSQL, pgvector, MongoDB, SQLAlchemy, Alembic\\
+\textbf{Frontend \& Mobile:} React, Next.js, Tailwind CSS, Flutter\\
+\textbf{Testing \& DevOps:} Pytest, Ruff, mypy, Git, GitHub Actions, CI/CD, Docker, Render
+
+\section{Experience}
+\role{Backend \& AI Software Engineer Intern}{SolviumX}{Nov 2026 -- Dec 2026}
+\begin{itemize}
+  \item Contributed to AI-assisted product development tooling in TypeScript, Node.js, and Python, with automated tests and human review of AI-generated output.
+  \item Delivered 7 merged pull requests to a business messaging SaaS platform (React, TypeScript, Express, PostgreSQL), spanning shared inbox, contacts, campaign, dashboard, and analytics features.
+  \item Built responsive interfaces with supporting API and service changes, and added unit and regression tests for new features.
+\end{itemize}
+
+\role{Software Developer Intern}{Dream Filler}{Sep 2026 -- Oct 2026}
+\begin{itemize}
+  \item Fine-tuned YOLO over 4 iterations on a self-collected and labeled 62-image Roboflow dataset: 75.5\% mAP, 11.8\,ms latency.
+  \item Introduced a Patient model, migrated existing MongoDB data, and moved appointment workflows to patient-linked records.
+  \item Built custom Flutter camera capture with compression, replacing \texttt{image\_picker} to address memory-related restarts.
+  \item Implemented Server-Sent Events (SSE) for real-time queue dashboard updates, reducing reliance on repeated polling.
+  \item Built a public React appointment interface and added or modified 15+ Node.js/Express API endpoints across 3--5 modules.
+\end{itemize}
+
+\role{Backend Development Intern}{Quantumbay Cloud (Remote)}{Jul 2026 -- Sep 2026}
+\begin{itemize}
+  \item Built 3 modules and 40+ FastAPI/PostgreSQL endpoints for pharmacy ERP Medorax, linked to 10+ modules and UI.
+  \item Implemented RBAC for owner, manager, accountant, pharmacist, and inventory manager roles with per-module and branch-level permissions.
+  \item Designed schemas and Alembic migrations; resolved migration conflicts across independently developed modules.
+\end{itemize}
+
+\section{Projects}
+\entry{JobFalcon --- Agentic Job Discovery \& Ranking}{Python, FastAPI, LangGraph, MCP, Next.js}{\lk{https://github.com/Noman-Ahmad25/jobfalcon}{[Code]}}
+\begin{itemize}
+  \item Built a LangGraph supervisor--worker workflow that plans job searches, assesses coverage, and adapts queries on a budget.
+  \item Implemented eligibility rules and six-dimension fit ranking as deterministic code, with no LLM calls in scoring.
+  \item Integrated web, ATS, and MCP job sources with MinHash LSH deduplication and SSE progress updates; 240+ tests.
+\end{itemize}
+
+\entry{AI Requirement Analyzer \& Decision Engine}{FastAPI, Next.js, PostgreSQL, Gemini}{\lk{https://github.com/Noman-Ahmad25/requirement-analyzer}{[Code]}}
+\begin{itemize}
+  \item Gemini structures vague client specs into requirements; a deterministic engine decides TAKE / REVIEW / DECLINE.
+  \item Enforced schema-validated JSON (Pydantic v2) with automated recovery from malformed LLM output.
+  \item Bounded context assembly with provenance tags to reduce hallucination; multi-tenant workspaces and capability matching.
+\end{itemize}
+
+\entry{AlumniConn --- Student--Alumni Platform}{React, TypeScript, FastAPI, PostgreSQL, pgvector}{\lk{https://github.com/Noman-Ahmad25/AlumniConn}{[Code]} \;\lk{https://alumniconn-umber.vercel.app/}{[Live]}}
+\begin{itemize}
+  \item Built a deployed multi-tenant platform with tenant-scoped data access, four-role RBAC, JWT auth, and one-click demo.
+  \item Built hybrid mentor recommendations from 384-dimensional embeddings, pgvector search, and deterministic heuristics.
+  \item Developed real-time WebSocket messaging with online presence, persistent chat history, and Cloudinary image attachments.
+\end{itemize}
+
+\entry{RepoMind --- Repository Intelligence CLI}{Python, Tree-sitter, pgvector, Gemini}{\lk{https://github.com/Noman-Ahmad25/repomind}{[Code]}}
+\begin{itemize}
+  \item Combined Tree-sitter analysis with Gemini reasoning to surface technical debt; CI with Pytest, Ruff, mypy, GitHub Actions.
+\end{itemize}
+
+\entry{AI Ticket Triage}{Python, Gemini, SQL, REST}{\lk{https://github.com/Noman-Ahmad25/ai-support-triage}{[Code]}}
+\begin{itemize}
+  \item Normalizes tickets, detects language, extracts IDs, and flags VIP and legal-risk cases before any LLM call.
+  \item Gemini handles only intent, sentiment, and routing, with a human-in-the-loop dashboard for editable AI drafts.
+\end{itemize}
+
+\section{Achievements \& Certifications}
+\textbf{India Runs Data \& AI Challenge} --- FAISS + Sentence-Transformers ranking pipeline for 100,000+ resumes, deployed on Hugging Face Spaces. \hfill {\small \lk{https://github.com/Noman-Ahmad25/india-runs-candidate-ranking}{[Code]} \;\lk{https://huggingface.co/spaces/Noman-Ahmad25/india-runs-candidate-ranking}{[Demo]}}\\
+\textbf{Certifications:} DSA using Java, NPTEL (Nov 2025); Responsive Web Design, freeCodeCamp (Aug 2025)
+
+\section{Education}
+\textbf{Vindhya Institute of Technology and Science} \hfill Satna, Madhya Pradesh\\
+Bachelor of Technology (Computer Science) \hfill \textbf{Expected 2027}
+
+\end{document}

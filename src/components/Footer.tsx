@@ -1,11 +1,13 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { ResumeLink } from './ResumeLink';
 import { ArrowUp } from 'lucide-react';
 import './Footer.css';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Smoothness comes from CSS, which turns it off for reduced motion
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -41,13 +43,7 @@ export const Footer: React.FC = () => {
             Email
           </a>
           <span className="footer-sep">·</span>
-          <a
-            href={PERSONAL_INFO.resumeFile}
-            download="Noman Ahmad-Resume.pdf"
-            className="footer-link"
-          >
-            Resume
-          </a>
+          <ResumeLink className="footer-link footer-resume" iconSize={13} />
         </div>
 
         {/* Copyright & Back to Top */}

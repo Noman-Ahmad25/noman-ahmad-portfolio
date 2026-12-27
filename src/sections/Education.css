@@ -33,6 +33,10 @@
 }
 
 @media (max-width: 480px) {
+  .edu-minimal-block {
+    margin-top: 1rem;
+  }
+
   .edu-school-name {
     font-size: 1.22rem;
   }

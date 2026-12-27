@@ -79,7 +79,19 @@
 @media (max-width: 800px) {
   .achievement-row {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding: 1.5rem 0;
+    gap: 0.45rem;
+    padding: 1.1rem 0;
   }
+
+  .achievements-compact-list {
+    margin-top: 1.5rem;
+  }
+
+  .ach-desc {
+    margin-bottom: 0.4rem;
+  }
+}
+
+.ach-link-demo {
+  margin-left: 1rem;
 }

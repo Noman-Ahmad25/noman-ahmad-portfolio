@@ -7,44 +7,39 @@ export const Experience: React.FC = () => {
     <section className="section experience-editorial" id="experience" aria-label="Work Experience">
       <div className="container">
         <span className="section-meta-tag">Experience</span>
-        <h2 className="section-headline">Internship experience with production constraints.</h2>
+        <h2 className="section-headline">Internships across AI, backend, and product engineering.</h2>
         <p className="section-lead">
-          Backend, mobile, and AI work from the updated resume, focused on API contracts, data migrations, permissions, realtime updates, and deployed workflows.
+          Three internships covering AI-assisted tooling, computer vision, API design, data migrations, permissions, and real-time updates.
         </p>
 
-        <div className="editorial-timeline">
+        <ol className="editorial-timeline">
           {EXPERIENCES.map((exp) => (
-            <div key={exp.id} className="timeline-row">
+            <li key={exp.id} className="timeline-row">
               <div className="timeline-date-col">
                 <span className="timeline-period font-mono">{exp.period}</span>
-                <span className="timeline-loc font-mono text-xs">{exp.context}</span>
+                <p className="timeline-highlight">
+                  <strong>{exp.highlight.value}</strong> <span>{exp.highlight.label}</span>
+                </p>
               </div>
 
               <div className="timeline-content-col">
-                <div className="timeline-head-block">
-                  <h3 className="timeline-company">{exp.company}</h3>
-                  <p className="timeline-role font-mono">{exp.role}</p>
-                </div>
+                <h3 className="timeline-company">{exp.company}</h3>
+                <p className="timeline-role">{exp.role}</p>
+                <p className="timeline-loc">{exp.context}</p>
 
                 <ul className="timeline-bullets">
-                  {exp.bullets.map((bullet, idx) => (
-                    <li key={idx} className="timeline-bullet-item">
+                  {exp.bullets.map((bullet) => (
+                    <li key={bullet} className="timeline-bullet-item">
                       {bullet}
                     </li>
                   ))}
                 </ul>
 
-                <div className="timeline-tech-strip">
-                  {exp.technologies.map((t) => (
-                    <span key={t} className="tech-tag">
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                <p className="timeline-tech font-mono">{exp.technologies.join(' · ')}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
